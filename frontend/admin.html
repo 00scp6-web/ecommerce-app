@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privileged Admin Node</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">ShopMax &bull; SuperAdmin</a>
+            <div class="nav-links" id="nav-links"></div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>Infrastructure Governance Interface</h2>
+
+        <div
+            style="background:var(--card); padding:2rem; border-radius:8px; margin-bottom:3rem; margin-top:1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+            <h3 style="border-bottom: 2px solid var(--border); padding-bottom:0.5rem; margin-bottom:1.5rem;">Commit
+                Product Build Block</h3>
+            <form id="product-form">
+                <input type="hidden" id="prod_id">
+                <div class="form-group">
+                    <label>Product Display Title</label>
+                    <input type="text" id="prod_name" class="form-control" placeholder="Insert clean title" required>
+                </div>
+                <div class="form-group">
+                    <label>UX Description Wrapper</label>
+                    <textarea id="prod_desc" class="form-control" rows="3"
+                        placeholder="Define usage instructions"></textarea>
+                </div>
+                <div style="display:flex; gap: 1rem;">
+                    <div class="form-group" style="flex:1;">
+                        <label>Price Float ($)</label>
+                        <input type="number" id="prod_price" class="form-control" step="0.01" placeholder="0.00"
+                            required>
+                    </div>
+                    <div class="form-group" style="flex:2;">
+                        <label>Image Render CDN Endpoint</label>
+                        <input type="url" id="prod_img" class="form-control" placeholder="https://endpoint-to-img.jpg">
+                    </div>
+                </div>
+                <button type="submit" class="btn" id="form-submit-btn" style="margin-top: 1rem;">Publish Source</button>
+            </form>
+        </div>
+
+        <h3>Active Catalog Tree Render</h3>
+        <table style="margin-top:1.5rem;">
+            <thead>
+                <tr>
+                    <th>Ref ID</th>
+                    <th>Compiled Display Title</th>
+                    <th>MSRP Mapping</th>
+                    <th>Root Actions Node</th>
+                </tr>
+            </thead>
+            <tbody id="admin-products-body">
+                <!-- Sync Products from API List-->
+            </tbody>
+        </table>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
